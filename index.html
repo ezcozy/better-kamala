@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$BETTERKAMALA - Make Kamala Great Again</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #002868 0%, #0047AB 50%, #4169E1 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Top Title */
+        .top-title {
+            text-align: center;
+            font-size: 56px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FF0000 0%, #FFFFFF 50%, #0047AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            text-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+        }
+
+        .kamala-photo {
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .kamala-photo img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px solid;
+            border-color: #FF0000 #FFFFFF #0047AB #FFFFFF;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.5), 
+                        0 0 60px rgba(0, 71, 171, 0.5),
+                        0 0 80px rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .kamala-photo img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.7), 
+                        0 0 80px rgba(0, 71, 171, 0.7),
+                        0 0 100px rgba(255, 255, 255, 0.5);
+        }
+
+        .photo-caption {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #FFFFFF;
+            font-weight: bold;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF0000 0%, #FFFFFF 33%, #0047AB 66%, #0047AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 40px rgba(0, 71, 171, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .tagline {
+            font-size: 28px;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .ticker {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FF0000;
+            margin: 20px 0;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: #FFFFFF;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        /* Timeline Comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .better-timeline {
+            border-color: #0047AB;
+            box-shadow: 0 0 30px rgba(0, 71, 171, 0.5);
+            background: rgba(0, 71, 171, 0.1);
+        }
+
+        .dark-timeline {
+            border-color: #E81B23;
+            box-shadow: 0 0 30px rgba(232, 27, 35, 0.5);
+            opacity: 0.7;
+            background: rgba(232, 27, 35, 0.1);
+        }
+
+        .timeline-card h3 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .better-timeline h3 {
+            color: #FFFFFF;
+            text-shadow: 0 0 20px rgba(0, 71, 171, 0.8);
+        }
+
+        .dark-timeline h3 {
+            color: #E81B23;
+            text-shadow: 0 0 20px rgba(232, 27, 35, 0.8);
+        }
+
+        .timeline-list {
+            list-style: none;
+        }
+
+        .timeline-list li {
+            padding: 15px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .better-timeline .timeline-list li {
+            border-left-color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .dark-timeline .timeline-list li {
+            border-left-color: #E81B23;
+            background: rgba(232, 27, 35, 0.15);
+        }
+
+        /* Features Section */
+        .features {
+            margin: 60px 0;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #FFFFFF;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #FFFFFF;
+            box-shadow: 0 0 30px rgba(0, 71, 171, 0.6);
+            transform: scale(1.05);
+            background: rgba(0, 71, 171, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #d0d0d0;
+        }
+
+        /* Social Section */
+        .social {
+            text-align: center;
+            margin: 80px 0 60px;
+            padding: 50px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .social h2 {
+            font-size: 42px;
+            margin-bottom: 40px;
+            color: #FFFFFF;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 3px solid;
+        }
+
+        .twitter-btn {
+            background: #1DA1F2;
+            color: white;
+            border-color: #1DA1F2;
+        }
+
+        .twitter-btn:hover {
+            background: transparent;
+            box-shadow: 0 0 30px rgba(29, 161, 242, 0.5);
+            transform: scale(1.1);
+        }
+
+        .telegram-btn {
+            background: #0088cc;
+            color: white;
+            border-color: #0088cc;
+        }
+
+        .telegram-btn:hover {
+            background: transparent;
+            box-shadow: 0 0 30px rgba(0, 136, 204, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #0047AB 0%, #FFFFFF 50%, #E81B23 100%);
+            border-radius: 20px;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(0, 71, 171, 0.4);
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: #002868;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .cta p {
+            font-size: 22px;
+            margin-bottom: 35px;
+            color: #002868;
+            font-weight: 600;
+        }
+
+        .ca-box {
+            background: rgba(0, 40, 104, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 600px;
+            border: 3px solid #FFFFFF;
+        }
+
+        .ca-label {
+            font-size: 18px;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .ca-address {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #fff;
+            word-break: break-all;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ca-address:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-title {
+                font-size: 32px;
+                letter-spacing: 2px;
+            }
+
+            .logo {
+                font-size: 48px;
+            }
+
+            .tagline {
+                font-size: 20px;
+            }
+
+            .ticker {
+                font-size: 36px;
+            }
+
+            .kamala-photo img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .photo-caption {
+                font-size: 16px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-card {
+                padding: 25px;
+            }
+
+            .timeline-card h3 {
+                font-size: 26px;
+            }
+
+            .features h2, .social h2 {
+                font-size: 32px;
+            }
+
+            .cta h2 {
+                font-size: 36px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="top-title">Make Kamala Great Again</div>
+            <div class="logo">BETTER KAMALA</div>
+            <div class="tagline">The Timeline We Deserved</div>
+            <div class="kamala-photo">
+                <img src="kamala.jpg" alt="Kamala Harris">
+                <div class="photo-caption">The President We Should Have Had</div>
+            </div>
+            <div class="ticker">$BETTERKAMALA</div>
+        </header>
+
+        <div class="hero">
+            <h2>🌟 For Those Who Regret Supporting Trump 🌟</h2>
+            <p><strong>We told you. You didn't listen. Now you see the chaos.</strong></p>
+            <p>Tariffs crashing the economy. Threatening our allies. Stock market panic. Price increases everywhere.</p>
+            <p>This is what you voted for. This is Trump's "America First" - America ALONE.</p>
+            <p><strong>Kamala would have been BETTER. Trump is problematic. The evidence is everywhere.</strong></p>
+            <p><strong>Join $BETTERKAMALA - for everyone who now sees the truth.</strong></p>
+        </div>
+
+        <div class="comparison">
+            <div class="timeline-card better-timeline">
+                <h3>✨ With Kamala: The Better Way</h3>
+                <ul class="timeline-list">
+                    <li><strong>🚀 Crypto Renaissance:</strong> Clear regulations that protect innovation while ensuring safety</li>
+                    <li><strong>🤝 Global Harmony:</strong> No trade wars, just fair trade partnerships and diplomacy</li>
+                    <li><strong>💼 Economic Stability:</strong> Predictable policies, stable markets, business confidence</li>
+                    <li><strong>🌍 Climate Leadership:</strong> Green tech boom creating millions of jobs</li>
+                    <li><strong>🔬 Tech Innovation:</strong> America leading in AI and blockchain without chaos</li>
+                    <li><strong>📈 Market Confidence:</strong> Professional leadership = institutional crypto adoption</li>
+                    <li><strong>🏛️ Competent Governance:</strong> Calm, professional, scandal-free leadership</li>
+                    <li><strong>🌈 Unity & Progress:</strong> Building together, healing division</li>
+                    <li><strong>⚖️ Rule of Law:</strong> Respect for institutions and democratic norms</li>
+                    <li><strong>🎓 Smart Policy:</strong> Evidence-based decisions, not impulse tweets</li>
+                </ul>
+            </div>
+
+            <div class="timeline-card dark-timeline">
+                <h3>⚠️ With Trump: The Reality</h3>
+                <ul class="timeline-list">
+                    <li><strong>📉 Tariff Disaster:</strong> Average US tariffs rose to 27% - highest in over a century, causing $1,500 tax increase per household</li>
+                    <li><strong>💥 Trade War Chaos:</strong> Started trade wars with Canada, Mexico, China, EU - "the dumbest trade war in history" - Wall Street Journal</li>
+                    <li><strong>📊 Stock Market Crash:</strong> April 2025 "Liberation Day" tariffs caused massive stock market crash</li>
+                    <li><strong>🎭 Threatening Allies:</strong> Threatened to annex Canada, Greenland, Panama Canal with military force</li>
+                    <li><strong>⚡ Erratic Policy:</strong> On-again, off-again tariffs creating business uncertainty and chaos</li>
+                    <li><strong>🌪️ NATO Crisis:</strong> Threatening NATO allies Denmark and Canada with annexation</li>
+                    <li><strong>💸 Price Increases:</strong> Car prices up $4,711, retailers warn of visible price increases and shortages</li>
+                    <li><strong>😰 Daily Threats:</strong> 100%+ tariff threats on pharma, movies, alcohol - most never implemented</li>
+                    <li><strong>🚫 Imperialist Agenda:</strong> "Donroe Doctrine" - treating allies like territories to conquer</li>
+                    <li><strong>💀 Consumer Pain:</strong> Trump admitted tariffs will cause "some pain" for Americans</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Trump's Documented Failures (2025)</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📉</div>
+                    <h3>Tariff Disaster</h3>
+                    <p>27% average tariff rate - highest since 1940s. $1,500 extra tax per household. Economists call it "mathematically impossible"</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💥</div>
+                    <h3>Stock Market Crash</h3>
+                    <p>"Liberation Day" tariffs caused market panic. Trump told investors to "buy" hours before postponing tariffs</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Threatening Allies</h3>
+                    <p>Threatened military force to annex Canada, Greenland, Panama. NATO allies alarmed by imperialist rhetoric</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💸</div>
+                    <h3>Rising Prices</h3>
+                    <p>Car prices up $4,711. Retailers warn of visible price increases. Trump admitted tariffs cause "some pain"</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Erratic Threats</h3>
+                    <p>100%+ tariff threats on pharma, movies, alcohol that never happened. Pure chaos and uncertainty</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3>Breaking Promises</h3>
+                    <p>"External Revenue Service" never created. Most tariff promises failed. Just empty threats</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌪️</div>
+                    <h3>Trade War Madness</h3>
+                    <p>145% tariffs on China, 50% on steel. Wall Street Journal: "the dumbest trade war in history"</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">😰</div>
+                    <h3>Business Uncertainty</h3>
+                    <p>On-again, off-again policies. Companies can't plan. Markets in constant fear</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚠️</div>
+                    <h3>NATO Crisis</h3>
+                    <p>Threatening Denmark and Canada - actual NATO allies. Putin and Russia now eyeing opportunities</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Why Kamala Would've Been Better</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>No Scandals</h3>
+                    <p>Professional leadership without daily controversies, legal issues, or ethical violations</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🕊️</div>
+                    <h3>Actual Diplomacy</h3>
+                    <p>Real partnerships instead of insulting allies and praising dictators</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Competent Team</h3>
+                    <p>Qualified experts, not family members and yes-men with zero experience</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Crypto Friendly</h3>
+                    <p>Clear regulations for growth, not chaotic flip-flopping for personal gain</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Stable Markets</h3>
+                    <p>Predictable policy instead of market-crashing 3am rage tweets</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌈</div>
+                    <h3>Unity Not Division</h3>
+                    <p>Bringing people together, not attacking everyone who disagrees</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Respects Democracy</h3>
+                    <p>No election denial, no coup attempts, no attacking our institutions</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Evidence-Based</h3>
+                    <p>Listens to experts, not conspiracy theories and Fox News</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Real Experience</h3>
+                    <p>Prosecutor, Senator, VP - actual qualifications vs reality TV star</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Why $BETTERKAMALA?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Vision for Crypto</h3>
+                    <p>Representing the dream of sensible crypto regulation that protects investors while fostering innovation</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🕊️</div>
+                    <h3>Peace & Prosperity</h3>
+                    <p>A tribute to leadership that values diplomacy over drama, stability over chaos</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Hope & Unity</h3>
+                    <p>Bringing people together with a shared vision of what could have been</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Make Her Great</h3>
+                    <p>Making Kamala's vision great and taking it to the moon in crypto</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Moon Mission</h3>
+                    <p>Taking this movement to the moon, just like crypto would have in the better timeline</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌈</div>
+                    <h3>For Everyone</h3>
+                    <p>A memecoin that stands for progress, positivity, and prosperity for all</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>You See It Now, Don't You?</h2>
+            <p><strong>Trump is exactly as problematic as we said he'd be.</strong></p>
+            <p>The tariffs. The threats. The chaos. The stock market crashes. The lies.</p>
+            <p><strong>Kamala would have been BETTER. Join the movement. Make it right.</strong></p>
+            <div class="ca-box">
+                <div class="ca-label">CONTRACT ADDRESS (CA)</div>
+                <div class="ca-address" onclick="copyCA()" title="Click to copy">
+                    TBA - Coming Soon to Solana
+                </div>
+            </div>
+        </div>
+
+        <div class="social">
+            <h2>Join Our Community</h2>
+            <div class="social-buttons">
+                <a href="https://twitter.com/betterkamala" class="social-btn twitter-btn" target="_blank">
+                    <span>🐦</span>
+                    <span>Follow on Twitter</span>
+                </a>
+            </div>
+            <p style="margin-top: 30px; font-size: 18px; color: #e0e0e0;">
+                Share your Trump regret stories. We were right all along. 💙
+            </p>
+        </div>
+
+        <footer>
+            <p><strong>$BETTERKAMALA - Make Kamala Great Again</strong></p>
+            <p style="font-size: 16px; color: #fff; margin: 15px 0;"><strong>Trump is problematic. The tariffs, the threats, the chaos - it's all real.</strong></p>
+            <p style="font-size: 16px; color: #fff; margin: 15px 0;"><strong>Kamala Harris would have been better for America, crypto, the economy, and the world.</strong></p>
+            <p>If you regret supporting Trump, you're not alone. This token is for everyone who now sees the truth.</p>
+            <p>This is political expression through memecoins. Not financial advice. DYOR.</p>
+            <p>© 2025 BetterKamala. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function copyCA() {
+            const caText = document.querySelector('.ca-address').textContent;
+            navigator.clipboard.writeText(caText).then(() => {
+                alert('Contract address copied to clipboard!');
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
